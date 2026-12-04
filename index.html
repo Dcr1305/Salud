@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salud al Alcance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{--nv:#102A43;--nb:#1D4263;--gu:#8B1E2D;--cr:#F2F4F7;--tx:#1F2937;--do:#e0556a;--mu:#4b5563;--ln:#d9e0e7;--tn:#e3ebf5;--tg:#e6edf6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{font-size:18px;scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--cr);color:var(--tx);font:1rem/1.65 Inter,"Segoe UI",system-ui,sans-serif;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nv);z-index:50}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--nv);line-height:1.2;margin:0 0 .5rem}
+a{color:var(--gu)}
+.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--nv);color:#fff;border-bottom:2px solid var(--do)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 1.25rem "Playfair Display",Georgia,serif}.logo svg{width:40px;height:40px}
+.fs{display:flex;gap:6px}.fs button{min-width:48px;min-height:44px;border:1px solid var(--do);background:transparent;color:#fff;border-radius:10px;font:700 1rem Inter,sans-serif;cursor:pointer}
+nav{display:flex;gap:4px}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;color:#dbe3f2;text-decoration:none;font-size:.72rem;font-weight:600;border-bottom:3px solid transparent;min-width:74px}
+nav a .em{font-size:1.9rem;line-height:1.2}nav a.on{color:#fff;border-bottom-color:var(--do)}
+.aviso{background:var(--tg);color:var(--nv);text-align:center;font-size:.8rem;font-weight:600;padding:6px 12px;border-bottom:1px solid var(--do)}
+.v{padding:26px 0 56px}.sub{color:var(--mu)}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(22,41,74,.08);margin:12px 0;transition:box-shadow .2s}
+.card h3{display:flex;align-items:center;gap:10px;font-size:1.1rem;margin-bottom:.3rem}
+.bub{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--tn);color:var(--nv);flex:none}.bub.g{background:var(--tg);color:var(--gu)}.bub .em{font-size:1.7rem;line-height:1}.em{font-size:1.15em;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--nv);background:var(--nv);color:#fff;font:700 1rem Inter,sans-serif;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+.btn.g{background:var(--gu);border-color:var(--gu)}.btn.o{background:#fff;color:var(--nv)}.btn:hover{filter:brightness(1.15)}.btn.on{background:var(--gu);border-color:var(--gu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.grid a.card,.grid button.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;border-top:3px solid var(--do)}
+.grid .card:hover{box-shadow:0 8px 22px rgba(22,41,74,.18)}
+input,select,textarea{width:100%;font:inherit;min-height:48px;color:var(--tx);background:#fff;border:2px solid var(--ln);border-radius:12px;padding:10px 12px}
+textarea{min-height:120px;resize:vertical;font-size:1.05rem}label{font-weight:600;display:block;margin:10px 0 2px}
+:focus-visible{outline:3px solid var(--do);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.in{align-items:stretch}.row.in input{flex:1;min-width:150px}
+.chip{min-height:44px;border:2px solid var(--ln);background:#fff;color:var(--nv);border-radius:99px;padding:6px 16px;font:600 .95rem Inter,sans-serif;cursor:pointer}.chip:hover,.chip.on{border-color:var(--do);background:var(--tg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs .chip.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.ld{display:flex;align-items:center;gap:12px;padding:16px;color:var(--nv);font-weight:600}.ld::before{content:"";width:26px;height:26px;border:4px solid var(--tn);border-top-color:var(--gu);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.al{background:var(--gu);color:#fff;border-radius:14px;padding:12px 16px;margin:12px 0}.al a{color:#fff}
+.nt{background:var(--tg);border-left:4px solid var(--do);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+.src a{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 4px 0;padding:6px 12px;border:1px solid var(--ln);border-radius:99px;text-decoration:none;font-weight:600;font-size:.9rem}
+.msgs{display:flex;flex-direction:column;gap:12px;max-height:60vh;overflow-y:auto;padding:4px 0}
+.me{align-self:flex-end;background:var(--nv);color:#fff;padding:10px 16px;border-radius:16px 16px 4px 16px;max-width:88%}
+.rem{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.rem>div:nth-child(2){flex:1;min-width:150px}.rem.late{border-left:5px solid var(--gu)}
+.st{font-size:.8rem;font-weight:700;background:var(--gu);color:#fff;border-radius:99px;padding:2px 10px}
+.tp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.tp .chip{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px}
+dialog{border:0;border-radius:18px;max-width:560px;width:94%;background:var(--cr);padding:20px;max-height:90vh}dialog::backdrop{background:rgba(22,41,74,.6)}
+#tts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:45;background:var(--nv);color:#fff;border:2px solid var(--do);border-radius:99px;padding:6px 10px 6px 18px;display:flex;align-items:center;gap:6px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#tts .btn{min-height:42px;margin:0;padding:6px 14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 110px);background:var(--gu);color:#fff;padding:14px 20px;border-radius:14px;z-index:60;max-width:92%;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.hero{background:linear-gradient(160deg,var(--nv),var(--nb));color:#fff;border-radius:22px;padding:34px 22px;text-align:center;border-bottom:4px solid var(--do)}.hero h1{color:#fff;font-size:clamp(2rem,7vw,3rem)}
+footer{background:var(--nv);color:#cdd6e8;padding:24px 0;font-size:.85rem;border-top:2px solid var(--do)}
+[hidden]{display:none!important}
+@media(max-width:820px){nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--do);justify-content:space-around;padding:0 2px env(safe-area-inset-bottom,0px);z-index:45}nav a{flex:1;min-width:0;color:var(--nv);border-bottom:0;border-top:4px solid transparent;font-size:.68rem}nav a.on{background:var(--nv);color:#fff;border-top-color:var(--do)}body{padding-bottom:84px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3zM9 12l2 2 4-4"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7c-1-2-3-3-5-2-3 1-4 5-2 9 1 3 3 6 5 6 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 4-3 5-6 2-4 1-8-2-9-2-1-4 0-5 2zM12 7c0-2 1-4 3-5"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.7-1A3 3 0 0 0 4 9a3 3 0 0 0 0 6 3 3 0 0 0 3 4 3 3 0 0 0 5-1zM12 5a3 3 0 0 1 5.7-1A3 3 0 0 1 20 9a3 3 0 0 1 0 6 3 3 0 0 1-3 4 3 3 0 0 1-5-1M12 5v13"/></symbol>
+<symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.1 2.1 0 0 1-3 0l-1-1a2.1 2.1 0 0 1 0-3L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7zM3 12h4l1.5-2 3 6 2-4H17"/></symbol>
+<symbol id="i-kit" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M12 11v6M9 14h6"/></symbol>
+<symbol id="i-family" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><circle cx="18" cy="12" r="2"/><path d="M16.5 21v-1a3 3 0 0 1 3-3 3 3 0 0 1 2 .8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 10-10"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h5"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 3h6c0-1 0-2 1-3A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.9 4.9 0 0 0-7-7l-10 10a4.9 4.9 0 0 0 7 7zM8.5 8.5l7 7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 13l2 2 4-4"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+</defs></svg>
+
+<header><div class="w top">
+<a class="logo" href="#inicio" aria-label="Salud al Alcance, inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 23c5-3 11-3 16 0 5-3 11-3 16 0v12c-5-3-11-3-16 0-5-3-11-3-16 0z" fill="none" stroke="#e0556a" stroke-width="2" stroke-linejoin="round"/><path d="M20 23v12" stroke="#e0556a" stroke-width="2"/><path d="M17 4h6v5h5v6h-5v5h-6v-5h-5V9h5z" fill="#fff"/></svg>Salud al Alcance</a>
+<nav id="nav" aria-label="Principal"></nav>
+<div class="fs" role="group" aria-label="Tamaño de letra"><button id="fm" aria-label="Reducir letra">A−</button><button id="fp" aria-label="Aumentar letra">A+</button></div>
+</div><div class="aviso">Plataforma educativa. No sustituye al médico.</div></header>
+<div id="toast" hidden role="alert"></div>
+<div id="tts" hidden><svg class="i"><use href="#i-vol"/></svg>Escuchando<button class="btn o" id="tp2"><svg class="i"><use href="#i-pause"/></svg>Pausa</button><button class="btn g" id="ts"><svg class="i"><use href="#i-stop"/></svg>Detener</button></div>
+
+<main>
+<div id="inicio" class="w v">
+<div class="hero"><h1>Bienvenido a Salud al Alcance</h1><p>«Comprender tu salud es el primer paso para cuidarte». Te explicamos las palabras del médico con palabras sencillas, y también puedes escucharlas.</p><a class="btn o" href="#traductor">Comenzar ahora</a></div>
+<h2 style="margin-top:26px">Para explorar</h2>
+<div class="grid" id="acc"></div></div>
+
+<div id="traductor" class="w v"><h2>Traductor Médico</h2><p class="sub">Escribe o di una palabra, una sigla, una frase o una indicación del médico. Te la explicamos fácil.</p>
+<div class="card"><textarea id="tin" placeholder="Ejemplo: hipotermia" aria-label="Palabra o frase médica"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn g" id="tgo"><svg class="i"><use href="#i-search"/></svg>Traducir</button><button class="btn o" id="tmic"><svg class="i"><use href="#i-mic"/></svg>Hablar</button></div><div id="tmm" class="nt" hidden></div>
+<p style="margin:8px 0 4px"><b>Toca un ejemplo:</b></p><div class="row" id="tex"></div></div><div id="tres"></div></div>
+
+<div id="asistente" class="w v"><h2>Asistente de Salud</h2><p class="sub">Pregunta dudas generales de salud, prevención y hábitos. No diagnostica ni receta.</p>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="card"><div class="row in"><input id="ain" placeholder="Escribe tu pregunta" aria-label="Tu pregunta"><button class="btn o" id="amic" aria-label="Hablar"><svg class="i"><use href="#i-mic"/></svg>Hablar</button><button class="btn g" id="ago"><svg class="i"><use href="#i-chat"/></svg>Enviar</button></div><div id="amm" class="nt" hidden></div></div></div>
+
+<div id="biblioteca" class="w v"><h2>Biblioteca educativa</h2>
+<div class="tabs" id="btabs"><button class="chip on" data-t="b1">Temas</button><button class="chip" data-t="b2">Diario del día</button><button class="chip" data-t="b3">¿Sabías qué?</button></div>
+<div id="b1"><div class="grid" id="topics"></div></div>
+<div id="b2" hidden><p class="sub">«Mantente informado y aprende algo nuevo sobre tu salud cada día». No mostramos noticias inventadas: lee las noticias oficiales aquí.</p><div class="grid" id="news"></div></div>
+<div id="b3" hidden><div id="facts"></div><button class="btn g" id="fmore">Otro dato</button></div></div>
+
+<div id="recordatorios" class="w v"><h2>Mis recordatorios</h2>
+<div class="card"><h3>Nuevo recordatorio</h3><div class="tp" id="tpb" role="group" aria-label="Tipo"></div>
+<label for="rn">Nombre o detalle</label><input id="rn" maxlength="80" placeholder="Ejemplo: Vacuna contra la influenza">
+<div class="row"><div style="flex:1;min-width:150px"><label for="rd">Fecha</label><input id="rd" type="date"></div><div style="flex:1;min-width:130px"><label for="rt">Hora</label><input id="rt" type="time" value="08:00"></div></div>
+<div id="rxw" hidden><label for="rx">Otras horas del día (opcional, separadas por coma)</label><input id="rx" placeholder="Ejemplo: 14:00, 20:00"></div>
+<label for="rr">Repetición</label><select id="rr"><option value="once">Una sola vez</option><option value="daily">Todos los días</option><option value="weekly">Cada semana</option><option value="monthly">Cada mes</option></select>
+<div class="row" style="margin-top:10px"><button class="btn g" id="rsv"><svg class="i"><use href="#i-plus"/></svg><span id="rsl">Guardar</span></button><button class="btn o" id="rcn" hidden>Cancelar</button><button class="btn o" id="perm"><svg class="i"><use href="#i-bell"/></svg>Activar avisos</button></div><p class="sub" id="rm" style="font-size:.9rem"></p>
+<p class="sub" style="font-size:.85rem">Se guardan solo en tu dispositivo. Los avisos funcionan con la página abierta. Para medicamentos, anota solo lo que tu médico te indicó.</p></div>
+<h3>Hoy</h3><div id="lh"></div><h3>Próximos</h3><div id="lp"></div><h3>Completados</h3><div id="lc"></div></div>
+
+<div id="fuentes" class="w v"><h2>Fuentes confiables</h2><p class="sub">Instituciones oficiales y de prestigio para confirmar la información.</p><div class="grid" id="fgrid"></div></div>
+</main>
+<footer><div class="w">Salud al Alcance es una plataforma educativa y no sustituye al médico. Privacidad: no pedimos registro, no guardamos tus consultas ni datos clínicos; tus recordatorios quedan solo en tu dispositivo. Tus preguntas se procesan con inteligencia artificial para generar la respuesta. No escribas datos personales.</div></footer>
+<dialog id="dlg"><div id="dc"></div><button class="btn o" id="dx"><svg class="i"><use href="#i-check"/></svg>Cerrar</button></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,8000)}
+const NAV=[["traductor","search","Traductor"],["asistente","chat","Asistente"],["biblioteca","book","Biblioteca"],["recordatorios","bell","Recordatorios"],["fuentes","shield","Fuentes"]];
+NAV.forEach(n=>{const a=el("a");a.href="#"+n[0];a.innerHTML=ic(n[1])+n[2];$("nav").appendChild(a)});
+const VS=["inicio",...NAV.map(n=>n[0])];
+function route(){let v=location.hash.slice(1);if(!VS.includes(v))v="inicio";VS.forEach(x=>$(x).hidden=x!==v);document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v));scrollTo(0,0)}
+addEventListener("hashchange",route);
+let fz=18;function setFz(d){fz=Math.min(26,Math.max(15,fz+d));document.documentElement.style.fontSize=fz+"px"}
+$("fp").onclick=()=>setFz(2);$("fm").onclick=()=>setFz(-2);
+$("dx").onclick=()=>$("dlg").close();
+
+/* ===== Voz: Escuchar ===== */
+const synth="speechSynthesis" in window?speechSynthesis:null;let cur=null;
+function pickV(){const v=synth.getVoices();for(const p of ["es-PE","es-419","es-US","es-MX","es-ES"]){const f=v.find(x=>x.lang.replace("_","-").toLowerCase()===p.toLowerCase());if(f)return f}return v.find(x=>x.lang.toLowerCase().startsWith("es"))||null}
+async function voice(){for(let n=0;n<12&&!synth.getVoices().length;n++)await new Promise(r=>setTimeout(r,250));return pickV()}
+function setPlay(b){if(cur)cur.classList.remove("on");cur=b;if(b)b.classList.add("on");$("tts").hidden=!b;$("tp2").lastChild.textContent="Pausa"}
+function stopT(){if(synth)synth.cancel();setPlay(null)}
+function failT(){stopT();toast("No pudimos reproducir el audio en este dispositivo. Puedes leer la explicación en pantalla.")}
+async function speak(text,btn){if(!synth){failT();return}if(cur===btn){stopT();return}stopT();setPlay(btn);const v=await voice();
+ const parts=(text.match(/[^.!?:;]+[.!?:;]?/g)||[text]).map(s=>s.trim()).filter(Boolean);let started=false;const to=setTimeout(()=>{if(!started)failT()},5000);
+ parts.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s);u.lang=v?v.lang:"es-PE";if(v)u.voice=v;u.rate=.92;u.onstart=()=>{started=true;clearTimeout(to)};u.onerror=e=>{if(!started&&e.error!=="canceled"&&e.error!=="interrupted"){clearTimeout(to);failT()}};if(i===parts.length-1)u.onend=()=>{clearTimeout(to);if(cur===btn)setPlay(null)};synth.speak(u)})}
+$("ts").onclick=stopT;$("tp2").onclick=()=>{if(!synth)return;if(synth.paused){synth.resume();$("tp2").lastChild.textContent="Pausa"}else{synth.pause();$("tp2").lastChild.textContent="Continuar"}};
+function lis(text){const b=el("button","btn o");b.innerHTML=ic("vol")+"Escuchar";b.onclick=()=>speak(text,b);return b}
+
+/* ===== Voz: Hablar ===== */
+let DICT=null,TG=null,MB=null;
+if(window.claude&&claude.use)claude.use("dictation").then(d=>{if(!d)return;DICT=d;d.onFinal(({text})=>{if(TG)TG.value=(TG.value+" "+text).trim()});d.onState(({state})=>{if(MB)MB.classList.toggle("on",state==="listening")})}).catch(()=>{});
+function mic(inp,btn,msg){const m=$(msg);const no=()=>{m.hidden=false;m.textContent="Tu navegador no permite el micrófono. Puedes escribir tu pregunta."};
+ btn.onclick=()=>{m.hidden=true;TG=inp;MB=btn;
+  if(DICT){DICT.start().then(()=>{m.hidden=false;m.textContent="Escuchando…"}).catch(no);return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){no();return}
+  const r=new SR();r.lang="es-PE";r.onresult=e=>{inp.value=(inp.value+" "+e.results[0][0].transcript).trim()};r.onstart=()=>{btn.classList.add("on");m.hidden=false;m.textContent="Escuchando…"};r.onend=()=>{btn.classList.remove("on");if(m.textContent==="Escuchando…")m.hidden=true};r.onerror=no;try{r.start()}catch(e){no()}}}
+
+/* ===== Cerebro de IA ===== */
+const SRC={OMS:["OMS","https://www.who.int/es"],OPS:["OPS","https://www.paho.org/es"],MINSA:["MINSA","https://www.gob.pe/minsa"],EsSalud:["EsSalud","https://www.essalud.gob.pe"],INS:["Instituto Nacional de Salud","https://web.ins.gob.pe"],MedlinePlus:["MedlinePlus","https://medlineplus.gov/spanish/"],CDC:["CDC en español","https://www.cdc.gov/spanish/"],"Mayo Clinic":["Mayo Clinic","https://www.mayoclinic.org/es"],"MSD Manuals":["Manuales MSD","https://www.msdmanuals.com/es"]};
+const SYS='Eres el Traductor Médico y Asistente de Salud de «Salud al Alcance», plataforma educativa peruana. Explicas términos y dudas de salud en español de Perú, sencillo, cálido y respetuoso, con frases cortas, para personas con poca familiaridad con la medicina. REGLA PRINCIPAL: SIEMPRE RESPONDES con tu conocimiento médico, ante cualquier palabra, sigla, error de escritura o pregunta. Prohibido decir que no tienes información o que no reconoces la palabra. Corrige errores de escritura y confírmalo en "nota"; si una sigla es ambigua da los significados más comunes; si no es término médico, dilo con amabilidad; si algo es inventado o no existe, di con amabilidad que no lo reconoces como término médico, sin inventar nada; si no estás seguro, explica lo que sí sabes y aclara qué no puedes confirmar. Si la persona pega una indicación médica, explica cada término. LÍMITES: NO diagnostiques, NO recetes, NO indiques ni cambies dosis, NO interpretes resultados personales. Ante síntomas graves o emergencia (dolor fuerte de pecho, dificultad para respirar, desmayo, sangrado abundante, confusión, pensamientos de hacerse daño) pon "alerta":true. No pidas datos personales. No inventes enlaces ni cites páginas que no conozcas: en "fuentes" pon solo nombres de esta lista, los que mejor respalden la respuesta: OMS, OPS, MINSA, EsSalud, INS, MedlinePlus, CDC, Mayo Clinic, MSD Manuals. Esquema JSON exacto: {"termino":"texto corregido o tema","significa":"1 a 2 oraciones simples","ejemplo":"ejemplo de la vida diaria","nombres":"cómo se dice y otros nombres o siglas","preguntas":["2 o 3 preguntas útiles para el médico"],"fuentes":["..."],"alerta":false,"nota":"opcional, texto vacío si no hace falta"}';
+let SM=null,SMp=window.claude&&claude.use?claude.use("sample").then(s=>{SM=s}).catch(()=>{}):Promise.resolve();
+async function ia(text,prev){await SMp;if(!SM)throw new Error("na");
+ const p=SYS+"\n\nLA PERSONA ESCRIBIÓ:\n"+text+(prev?"\n\nRESPUESTA ANTERIOR (JSON):\n"+JSON.stringify(prev)+"\nExplica OTRA VEZ con palabras todavía más simples y cortas, con el mismo esquema JSON.":"")+"\n\nResponde SOLO con el JSON válido, sin texto adicional ni comillas invertidas.";
+ const r=await SM(p,{cache:false});const t=r.text||"";const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));if(!j.significa)throw new Error("bad");return j}
+const EMG=/dolor (fuerte )?(de|en el) pecho|no puedo respirar|me desmay|convulsi|sangrado (abundante|intenso)|suicid|quiero morir|hacerme da/i;
+function card(icn,t,body,g){const c=el("div","card");const h=el("h3");h.innerHTML='<span class="bub'+(g?" g":"")+'">'+ic(icn)+"</span>";h.appendChild(document.createTextNode(t));c.appendChild(h);if(typeof body==="string")c.appendChild(el("p",null,body));else c.appendChild(body);return c}
+function answer(d,q,again){const w=el("div");
+ if(d.alerta||EMG.test(q)){const a=el("div","al");a.innerHTML=ic("alert")+" <b>Esto puede ser una emergencia.</b> Acude de inmediato a emergencias o llama al <b>106 (SAMU)</b> o al <b>113 (Línea de Salud MINSA)</b>.";w.appendChild(a)}
+ if(d.nota)w.appendChild(el("div","nt",d.nota));
+ const hd=el("h3",null,d.termino||q);hd.style.marginTop="8px";w.appendChild(hd);
+ w.appendChild(card("search","¿Qué significa?",d.significa));w.appendChild(card("bulb","Un ejemplo de la vida diaria",d.ejemplo||"",1));w.appendChild(card("book","Cómo se dice y otros nombres",d.nombres||""));
+ const ul=el("ul");(d.preguntas||[]).forEach(p=>ul.appendChild(el("li",null,p)));w.appendChild(card("chat","Pregúntale a tu médico",ul,1));
+ const s=el("div","src");(d.fuentes||[]).forEach(f=>{const x=SRC[f];if(!x)return;const a=el("a");a.href=x[1];a.target="_blank";a.rel="noopener";a.innerHTML=ic("link")+x[0];s.appendChild(a)});
+ if(!s.children.length){const a=el("a");a.href=SRC.MedlinePlus[1];a.target="_blank";a.rel="noopener";a.innerHTML=ic("link")+"MedlinePlus";s.appendChild(a)}
+ const fc=card("shield","Fuentes",s);fc.appendChild(el("p","sub","Confirma esta información en estas páginas oficiales. No hubo búsqueda en vivo: los enlaces llevan a la página principal de cada institución.")).style.fontSize=".85rem";w.appendChild(fc);
+ w.appendChild(el("p","sub","Esto es solo información educativa y no reemplaza a tu médico."));
+ const r=el("div","row");const b2=el("button","btn g");b2.innerHTML=ic("search")+"Explicar más fácil";b2.onclick=()=>again(d,b2);r.appendChild(b2);
+ r.appendChild(lis([d.termino,d.significa,d.ejemplo,d.nombres,(d.preguntas||[]).length?"Pregúntale a tu médico: "+d.preguntas.join(". "):""].filter(Boolean).join(". ")));w.appendChild(r);return w}
+async function run(q,out,prev,after){out.innerHTML="";out.appendChild(el("div","ld","Estamos preparando tu explicación…"));
+ try{const d=await ia(q,prev);out.innerHTML="";out.appendChild(answer(d,q,async(dd,b)=>{b.disabled=true;await run(q,out,dd)}));if(after)after()}
+ catch(e){out.innerHTML="";out.appendChild(el("div","nt","Tuvimos un problema, intenta otra vez."))}}
+/* Traductor */
+["Hipotermia","Anemia","Hipertensión","Taquicardia","Edema","Disnea","Glucosa"].forEach(t=>{const b=el("button","chip",t);b.onclick=()=>{$("tin").value=t;tr()};$("tex").appendChild(b)});
+function tr(){const q=$("tin").value.trim();if(!q){$("tin").focus();return}run(q,$("tres"))}
+$("tgo").onclick=tr;mic($("tin"),$("tmic"),"tmm");
+/* Asistente */
+function ask(){const q=$("ain").value.trim();if(!q)return;$("ain").value="";const m=$("msgs");m.appendChild(el("div","me",q));const o=el("div");m.appendChild(o);o.scrollIntoView({block:"nearest"});run(q,o)}
+$("ago").onclick=ask;$("ain").onkeydown=e=>{if(e.key==="Enter")ask()};mic($("ain"),$("amic"),"amm");
+$("msgs").appendChild(el("div","nt","Hola. Pregúntame sobre salud, prevención y hábitos. Ejemplo: ¿Por qué es importante vacunarse?"));
+
+/* ===== Biblioteca ===== */
+const ML="https://medlineplus.gov/spanish/";
+const TOP=[["Nutrición","apple",["Come frutas y verduras todos los días.","Prefiere agua a gaseosas y jugos con azúcar.","Usa menos sal y menos comida frita."],[["nutrition","Nutrición"]]],
+["Salud mental","brain",["Hablar con alguien de confianza ayuda.","Dormir bien y moverte mejora el ánimo.","Si el malestar dura semanas, pide ayuda profesional. Línea 113 del MINSA."],[["mentalhealth","Salud mental"]]],
+["Vacunas","syringe",["Las vacunas protegen a ti y a tu familia.","Sigue el esquema nacional según la edad.","Guarda tu carné de vacunación."],[["immunization","Inmunización"]]],
+["Enfermedades frecuentes","pulse",["Anemia: poca hemoglobina en la sangre; da cansancio y palidez.","Diabetes: el azúcar en la sangre se mantiene alta.","Hipertensión: la presión de la sangre está alta; muchas veces sin síntomas."],[["anemia","Anemia"],["diabetes","Diabetes"],["highbloodpressure","Hipertensión"]]],
+["Primeros auxilios","kit",["Mantén la calma y pide ayuda: SAMU 106.","Si hay sangrado, presiona la herida con un paño limpio.","No muevas a una persona que cayó de altura."],[["firstaid","Primeros auxilios"]]],
+["Embarazo y niños","family",["Acude a todos tus controles prenatales.","Los primeros 6 meses, solo leche materna (OMS).","Mantén al día el carné de vacunas del niño."],[["pregnancy","Embarazo"]]]];
+TOP.forEach(t=>{const b=el("button","card");b.innerHTML='<span class="bub">'+ic(t[1])+"</span><h3 style='margin:0'>"+t[0]+"</h3><span class='sub' style='font-size:.9rem'>Tocar para abrir</span>";
+ b.onclick=()=>{const c=$("dc");c.innerHTML="";c.appendChild(el("h2",null,t[0]));t[2].forEach((x,i)=>c.appendChild(card(["bulb","check","shield"][i%3],"Tema "+(i+1),x,i%2===0)));
+  const r=el("div","row");r.appendChild(lis(t[0]+". "+t[2].join(" ")));t[3].forEach(l=>{const a=el("a","btn g");a.href=ML+l[0]+".html";a.target="_blank";a.rel="noopener";a.innerHTML=ic("play")+"Videos e infografías: "+l[1];r.appendChild(a)});c.appendChild(r);$("dlg").showModal()};$("topics").appendChild(b)});
+[["MINSA","Noticias y campañas del Ministerio de Salud","https://www.gob.pe/minsa"],["OPS","Noticias de salud para las Américas","https://www.paho.org/es"],["OMS","Noticias de salud mundial","https://www.who.int/es"]].forEach(n=>{const a=el("a","card");a.href=n[2];a.target="_blank";a.rel="noopener";a.innerHTML='<span class="bub">'+ic("news")+"</span><h3 style='margin:0'>"+n[0]+"</h3><span>"+n[1]+"</span><b style='color:var(--gu)'>Leer noticias oficiales</b>";$("news").appendChild(a)});
+const FT=[["Lavarte las manos con agua y jabón ayuda a prevenir infecciones.","OMS"],["Dormir bien contribuye a tu bienestar y a tu ánimo.","OMS"],["Caminar con regularidad beneficia a tu corazón.","OPS"],["La hipertensión puede no dar ningún síntoma, por eso conviene medirse la presión.","OPS"],["Comer variado ayuda a prevenir la falta de vitaminas y minerales.","MINSA"],["Vacunarte también protege a quienes te rodean.","OPS"]];let fi=0;
+function facts(){const f=$("facts");f.innerHTML="";const x=FT[fi];const c=card("bulb","¿Sabías qué?",x[0],1);c.appendChild(el("p","sub","Fuente: "+x[1]));const r=el("div","row");r.appendChild(lis("¿Sabías qué? "+x[0]));c.appendChild(r);f.appendChild(c)}
+$("fmore").onclick=()=>{fi=(fi+1)%FT.length;facts()};facts();
+function btab(t){["b1","b2","b3"].forEach(x=>$(x).hidden=x!==t);document.querySelectorAll("#btabs .chip").forEach(c=>c.classList.toggle("on",c.dataset.t===t))}
+document.querySelectorAll("#btabs .chip").forEach(c=>c.onclick=()=>btab(c.dataset.t));
+[["play","Videos educativos e infografías","b1"],["news","Diario del día","b2"],["bulb","¿Sabías qué?","b3"]].forEach(a=>{const b=el("button","card");b.innerHTML='<span class="bub g">'+ic(a[0])+"</span><h3 style='margin:0'>"+a[1]+"</h3>";b.onclick=()=>{location.hash="#biblioteca";route();btab(a[2])};$("acc").appendChild(b)});
+[["traductor","search","Traductor Médico"],["asistente","chat","Asistente de Salud"],["recordatorios","bell","Mis recordatorios"],["fuentes","shield","Fuentes confiables"]].forEach(a=>{const l=el("a","card");l.href="#"+a[0];l.innerHTML='<span class="bub">'+ic(a[1])+"</span><h3 style='margin:0'>"+a[2]+"</h3>";$("acc").appendChild(l)});
+Object.values(SRC).concat([["Mayo Clinic","https://www.mayoclinic.org/es"]]).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i).filter(x=>x[0]!=="Manuales MSD").forEach(x=>{const a=el("a","card");a.href=x[1];a.target="_blank";a.rel="noopener";a.innerHTML='<span class="bub">'+ic("shield")+"</span><h3 style='margin:0'>"+x[0]+"</h3><b style='color:var(--gu)'>Visitar sitio oficial</b>";$("fgrid").appendChild(a)});
+
+/* ===== Recordatorios ===== */
+const TPS=[["Vacuna","syringe"],["Cita médica","cal"],["Medicamento","pill"],["Control","clip"],["Otro","bell"]];let tipo="Vacuna",ed=null,R=[];
+try{R=JSON.parse(localStorage.getItem("saR")||"[]")}catch(e){R=[]}
+const sv=()=>{try{localStorage.setItem("saR",JSON.stringify(R))}catch(e){}},pad=n=>String(n).padStart(2,"0"),dstr=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),today=()=>dstr(new Date());
+function add(s,rp){const d=new Date(s+"T12:00:00");if(rp==="daily")d.setDate(d.getDate()+1);else if(rp==="weekly")d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1);return dstr(d)}
+const due=r=>r.d+"T"+r.tm[r.ti];
+TPS.forEach(t=>{const b=el("button","chip");b.type="button";b.dataset.v=t[0];b.innerHTML=ic(t[1])+t[0];b.onclick=()=>{tipo=t[0];pt()};$("tpb").appendChild(b)});
+function pt(){document.querySelectorAll("#tpb .chip").forEach(b=>b.classList.toggle("on",b.dataset.v===tipo));$("rxw").hidden=tipo!=="Medicamento"}pt();
+function clr(){ed=null;$("rn").value="";$("rx").value="";$("rsl").textContent="Guardar";$("rcn").hidden=true}
+$("rcn").onclick=clr;
+$("rsv").onclick=()=>{const n=$("rn").value.trim(),d=$("rd").value,t=$("rt").value;if(!n||!d||!t){$("rm").textContent="Falta el nombre, la fecha o la hora.";return}
+ let tm=[t];if(tipo==="Medicamento")$("rx").value.split(",").map(s=>s.trim()).filter(s=>/^\d{1,2}:\d{2}$/.test(s)).forEach(s=>tm.push(pad(s.split(":")[0])+":"+s.split(":")[1]));tm=[...new Set(tm)].sort();
+ const o={tp:tipo,nm:n,d,tm,ti:0,rp:$("rr").value,done:false,nt:""};if(ed){Object.assign(R.find(r=>r.id===ed),o)}else R.push(Object.assign(o,{id:Date.now()}));sv();clr();$("rm").textContent="Listo, guardado en tu dispositivo.";rr()};
+function rr(){["lh","lp","lc"].forEach(i=>$(i).innerHTML="");const T=today(),now=new Date();
+ R.slice().sort((a,b)=>due(a).localeCompare(due(b))).forEach(r=>{const late=!r.done&&new Date(due(r))<now,sec=r.done?"lc":r.d<=T?"lh":"lp";
+  const ti=(TPS.find(t=>t[0]===r.tp)||TPS[4])[1],c=el("div","card rem"+(late?" late":""));
+  c.innerHTML='<span class="bub'+(late?" g":"")+'">'+ic(ti)+"</span><div><b></b><br><span class='sub'></span></div>"+(late?'<span class="st">Pendiente</span>':"");
+  c.querySelector("b").textContent=r.nm;c.querySelector(".sub").textContent=r.tp+" · "+r.d.split("-").reverse().join("/")+" · "+r.tm[r.ti]+" · "+({once:"Una vez",daily:"Todos los días",weekly:"Cada semana",monthly:"Cada mes"})[r.rp]+(r.tm.length>1?" ("+r.tm.join(", ")+")":"");
+  const row=el("div","row");row.style.width="100%";const B=(i,t,f,cl)=>{const b=el("button","btn "+(cl||"o"));b.innerHTML=ic(i)+t;b.onclick=f;row.appendChild(b)};
+  B("check",r.done?"Reabrir":"Completar",()=>{if(r.done)r.done=false;else{r.ti++;if(r.ti>=r.tm.length){r.ti=0;if(r.rp==="once")r.done=true;else r.d=add(r.d,r.rp)}}sv();rr()},"g");
+  B("edit","Editar",()=>{ed=r.id;tipo=r.tp;pt();$("rn").value=r.nm;$("rd").value=r.d;$("rt").value=r.tm[0];$("rx").value=r.tm.slice(1).join(", ");$("rr").value=r.rp;$("rsl").textContent="Guardar cambios";$("rcn").hidden=false;scrollTo(0,0)});
+  B("trash","Eliminar",()=>{R=R.filter(x=>x!==r);sv();rr()});c.appendChild(row);$(sec).appendChild(c)});
+ [["lh","No hay recordatorios para hoy."],["lp","No hay recordatorios próximos."],["lc","Aún no has completado ninguno."]].forEach(x=>{if(!$(x[0]).children.length)$(x[0]).appendChild(el("p","sub",x[1]))})}
+setInterval(()=>{const n=new Date(),k=dstr(n)+"T"+pad(n.getHours())+":"+pad(n.getMinutes());R.forEach(r=>{if(!r.done&&due(r)===k&&r.nt!==k){r.nt=k;sv();toast("Recordatorio: "+r.nm+" · "+r.tm[r.ti]);try{if("Notification" in window&&Notification.permission==="granted")new Notification("Salud al Alcance",{body:r.nm})}catch(e){}}});rr()},20000);
+$("perm").onclick=()=>{if(!("Notification" in window)){toast("Tu dispositivo no permite avisos del navegador. Verás alertas dentro de la página.");return}Notification.requestPermission().then(p=>toast(p==="granted"?"Avisos activados mientras la página esté abierta.":"No se activaron los avisos. Verás alertas dentro de la página."))};
+rr();
+(()=>{const n=new Date(),k=dstr(n)+"T"+pad(n.getHours())+":"+pad(n.getMinutes());const p=R.filter(r=>!r.done&&due(r)<k).length;if(p)setTimeout(()=>toast("Tienes "+p+" recordatorio(s) pendiente(s)."),800)})();
+function emo(n){return({search:"🔎",chat:"💬",book:"📚",bell:"🔔",shield:"🛡️",apple:"🍎",brain:"🧠",syringe:"💉",pulse:"❤️",kit:"🩹",family:"🤱",mic:"🎤",vol:"🔊",pause:"⏸️",stop:"⏹️",plus:"➕",check:"✅",edit:"✏️",trash:"🗑️",news:"📰",bulb:"💡",play:"▶️",link:"🔗",pill:"💊",cal:"📅",clip:"📋",alert:"🚨"})[n]||""}
+function ic(n){return'<span class="em" aria-hidden="true">'+emo(n)+'</span>'}
+document.querySelectorAll("svg.i").forEach(s=>{const u=s.querySelector("use"),e=el("span","em",emo(u?u.getAttribute("href").slice(3):""));e.setAttribute("aria-hidden","true");s.replaceWith(e)});
+document.head.appendChild(el("style",null,".steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stp{background:#fff;border:2px dashed var(--nb);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;font-size:.88rem}.stp .em{font-size:2.4rem}.stp b{color:var(--gu)}.card h3 .bub{box-shadow:0 0 0 3px var(--tn)}@media(max-width:480px){.stp{font-size:.78rem}}"));
+function steps(host,before,arr){const d=el("div","steps");arr.forEach((s,i)=>{const x=el("div","stp");x.innerHTML='<span class="em">'+s[0]+'</span><b>Paso '+(i+1)+'</b><span>'+s[1]+'</span>';d.appendChild(x)});host.insertBefore(d,before)}
+steps($("traductor"),$("traductor").querySelector(".card"),[["✍️","Escribe o habla"],["🔎","Toca Traducir"],["🔊","Lee y escucha"]]);
+steps($("inicio"),$("inicio").querySelector("h2"),[["👆","Toca una opción"],["💬","Pregunta lo que no entiendes"],["🔊","Escucha la respuesta"]]);
+/* Guía integrada: respaldo para que siempre haya respuesta */
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++)m[i]=[i];for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+const LK=[
+["hipotermia","Hipotermia","Es cuando el cuerpo pierde calor más rápido de lo que lo produce y la temperatura baja demasiado (menos de 35 °C).","Es cuando el cuerpo se enfría demasiado.","Una persona que pasa una noche muy fría o mojada empieza a temblar, hablar raro y sentir mucho sueño.","También: temperatura corporal muy baja. Lo contrario es la hipertermia (cuerpo muy caliente). Si hay confusión o el temblor no para, busca ayuda médica.","OMS|MedlinePlus"],
+["anemia","Anemia","Es cuando tienes pocos glóbulos rojos o poca hemoglobina, y tu sangre lleva menos oxígeno.","Es cuando a tu sangre le falta fuerza para llevar oxígeno.","Te sientes cansado, con sueño y pálido aunque hayas dormido bien.","Se confirma con un examen de hemoglobina. Ayudan los alimentos con hierro (sangrecita, hígado, menestras) junto con limón o naranja.","MINSA|OMS|MedlinePlus"],
+["hipertension|presion alta|hta","Hipertensión (HTA)","Es cuando la presión de la sangre sobre las paredes de las arterias está más alta de lo normal, de forma constante.","Es cuando la sangre empuja muy fuerte dentro de tus venas.","Es como una manguera con demasiada presión: con los años se desgasta. Muchas personas no sienten nada.","HTA es la sigla de hipertensión arterial; también se dice «presión alta». Se detecta midiendo la presión.","OMS|OPS|MedlinePlus"],
+["diabetes|azucar alta","Diabetes","Es una enfermedad en la que el azúcar (glucosa) se queda alta en la sangre porque el cuerpo no usa bien la insulina.","Es cuando tu cuerpo no maneja bien el azúcar.","Tener mucha sed, orinar seguido y sentir cansancio puede ser un aviso para hacerse un examen.","En el habla popular: «azúcar alta». Hay tipo 1, tipo 2 y diabetes de la gestación.","OMS|OPS|MedlinePlus"],
+["glucosa|glicemia|glucemia","Glucosa","Es el azúcar que tu sangre lleva para dar energía al cuerpo. Se mide con un examen o con un glucómetro.","Es el azúcar de tu sangre.","Antes de algunos análisis te piden ir en ayunas para medir tu glucosa.","También: glicemia, glucemia o azúcar en la sangre. Alta: hiperglucemia. Baja: hipoglucemia.","OMS|MedlinePlus"],
+["hiperglucemia","Hiperglucemia","Es cuando el nivel de azúcar en la sangre está más alto de lo normal.","Es cuando tienes demasiada azúcar en la sangre.","Puedes sentir mucha sed y muchas ganas de orinar.","Lo contrario es la hipoglucemia (azúcar baja).","OMS|MedlinePlus"],
+["hipoglucemia","Hipoglucemia","Es cuando el azúcar en la sangre baja demasiado.","Es cuando te falta azúcar en la sangre.","Sientes temblor, sudor frío, hambre y mareo.","Lo contrario es la hiperglucemia (azúcar alta). Si hay confusión o desmayo, busca ayuda de inmediato.","OMS|MedlinePlus"],
+["taquicardia|palpitaciones","Taquicardia","Es cuando el corazón late más rápido de lo normal en reposo (más de 100 latidos por minuto).","Es cuando el corazón late muy rápido.","Sientes el corazón acelerado después de un susto o de correr. Si pasa en reposo, se consulta.","También: palpitaciones. Lo contrario es la bradicardia (latidos lentos). Con dolor de pecho o desmayo, ve a emergencias.","OPS|MedlinePlus"],
+["bradicardia","Bradicardia","Es cuando el corazón late más lento de lo normal (menos de 60 latidos por minuto).","Es cuando el corazón late muy despacio.","Te sientes mareado o sin fuerzas porque llega menos sangre al cuerpo.","Lo contrario es la taquicardia. En personas muy activas puede ser normal.","OPS|MedlinePlus"],
+["edema|hinchazon","Edema","Es la hinchazón causada por líquido acumulado en los tejidos, común en pies, tobillos y piernas.","Es cuando una parte del cuerpo se hincha con líquido.","Al final del día se te hinchan los tobillos y los zapatos aprietan; al presionar queda una marca.","También: hinchazón o retención de líquidos.","OMS|MedlinePlus"],
+["disnea|falta de aire|ahogo","Disnea","Es la sensación de falta de aire o de dificultad para respirar.","Es sentir que te falta el aire.","Te agitas al subir pocas gradas, más de lo que solías.","También: ahogo o fatiga. Si es intensa o aparece de repente, ve a emergencias o llama al 106.","OMS|MedlinePlus"],
+["sepsis|septicemia","Sepsis","Es una reacción grave del cuerpo ante una infección, que puede dañar los órganos. Es una emergencia médica.","Es una infección tan fuerte que enferma a todo el cuerpo.","Una infección de herida o de orina que empeora con fiebre, confusión y mucha debilidad.","También: septicemia o «infección generalizada». Necesita atención inmediata.","OMS|MedlinePlus",1],
+["cefalea|dolor de cabeza","Cefalea","Es el nombre médico del dolor de cabeza.","Es el dolor de cabeza.","Te duele la cabeza después de dormir poco o de pasar muchas horas con estrés.","Si es muy fuerte, repentino o con confusión, consulta de inmediato.","MedlinePlus|OMS"],
+["antibiotico","Antibióticos","Son medicinas que combaten infecciones causadas por bacterias. No sirven contra virus como el resfriado o la gripe.","Son medicinas que matan bacterias.","Tomarlos para un resfriado es como usar una llave que no encaja en la cerradura.","No te automediques ni dejes el tratamiento a la mitad: solo el médico decide si los necesitas.","OMS|OPS|MedlinePlus"],
+["vacuna|vacunar","Vacunas","Son medicinas que preparan las defensas del cuerpo para reconocer ciertos microbios antes de enfermarte gravemente.","Son una práctica para que tu cuerpo se defienda mejor.","Es como un simulacro: el cuerpo practica antes de la emergencia real.","También: inmunización. Pregunta en tu centro de salud qué vacunas te tocan según tu edad.","OPS|MINSA|MedlinePlus"],
+["colesterol","Colesterol","Es una grasa que está en la sangre. Si está muy alta, con los años puede tapar las arterias.","Es una grasa de la sangre.","Un análisis de sangre muestra si tu colesterol está alto, aunque no sientas nada.","También: lípidos o grasas en la sangre.","OMS|MedlinePlus"],
+["infarto","Infarto","Ocurre cuando la sangre deja de llegar a una parte del corazón y el músculo se daña. Es una emergencia.","Es cuando una parte del corazón se queda sin sangre.","Dolor fuerte u opresión en el pecho, sudor frío y falta de aire.","También: ataque al corazón o infarto de miocardio. Llama al 106 de inmediato.","OMS|MedlinePlus",1],
+["asma","Asma","Es una enfermedad de los pulmones en la que las vías del aire se inflaman y se estrechan; da tos, silbidos y falta de aire.","Es cuando los conductos del aire se cierran y cuesta respirar.","El polvo o el aire frío te dan tos y un silbido al respirar.","Si hay mucha falta de aire, busca atención de inmediato.","OMS|MedlinePlus"],
+["neumonia","Neumonía","Es una infección de los pulmones que da tos, fiebre y dificultad para respirar.","Es una infección en los pulmones.","Después de un resfrío que empeora, aparece fiebre alta, tos con flema y cansancio.","En niños y adultos mayores puede ser grave: consulta pronto.","OMS|OPS|MedlinePlus"],
+["gastritis","Gastritis","Es la inflamación de la pared del estómago; da ardor, dolor y malestar después de comer.","Es cuando el estómago se inflama.","Sientes ardor en la boca del estómago al comer picante o pasar muchas horas sin comer.","Si hay vómitos con sangre o heces negras, ve a emergencias.","MedlinePlus|MSD Manuals"],
+["alergia","Alergia","Es una reacción exagerada de las defensas del cuerpo ante algo que normalmente no hace daño, como polvo, polen o ciertos alimentos.","Es cuando tu cuerpo reacciona muy fuerte a algo inofensivo.","Estornudas y te lloran los ojos al barrer el polvo.","Si hay hinchazón de labios o falta de aire, es una emergencia.","MedlinePlus|OMS"],
+["dengue","Dengue","Es una enfermedad que transmite el zancudo Aedes aegypti; da fiebre alta, dolor de cuerpo y de cabeza.","Es una enfermedad que contagia un zancudo.","Fiebre repentina con dolor detrás de los ojos y de las articulaciones en época de calor y lluvia.","Prevención: eliminar agua acumulada en recipientes y usar repelente. Si hay dolor de barriga fuerte o sangrado, ve al centro de salud.","MINSA|OPS|OMS"],
+["hemoglobina","Hemoglobina","Es la proteína de los glóbulos rojos que lleva el oxígeno por tu cuerpo.","Es lo que le da fuerza a tu sangre para llevar oxígeno.","Si en un análisis sale baja, el médico puede pensar en anemia.","Se mide en un hemograma o en una gota de sangre del dedo.","MINSA|MedlinePlus"],
+["biopsia","Biopsia","Es sacar un pedacito muy pequeño de tejido para mirarlo en el microscopio y saber qué lo está afectando.","Es analizar un pedacito de tu cuerpo.","Si hay un bulto, toman una muestra pequeña para ver si es de cuidado o no.","No significa siempre cáncer: es un examen para aclarar dudas.","MedlinePlus|OMS"],
+["cronico","Crónico","Se dice de una enfermedad que dura mucho tiempo, meses o años.","Es algo que dura mucho tiempo.","La diabetes y la hipertensión son crónicas: se controlan, con controles y hábitos.","Lo contrario es «agudo»: aparece rápido y dura poco.","OMS|MedlinePlus"]];
+function local(q,simple){const n=norm(q),tk=n.split(/[^a-z0-9ñ]+/).filter(Boolean);let hit=null,bd=9;
+ for(const e of LK)for(const k of e[0].split("|")){let d=9;if(k.length<=4?tk.includes(k):n.includes(k))d=0;else if(!k.includes(" ")&&k.length>=6)for(const w of tk)if(w.length>=5)d=Math.min(d,lev(w,k));if(d<bd&&d<=(k.length>=8?2:1)){bd=d;hit=e}}
+ const nt="Esta respuesta viene de la guía integrada de la página, porque la IA no respondió en este momento.";
+ if(hit)return{termino:hit[1],significa:simple?hit[3]:hit[2],ejemplo:hit[4],nombres:hit[5],preguntas:["¿Qué significa "+hit[1]+" en mi caso?","¿Necesito algún examen o control?","¿Qué cuidados puedo tener en casa y cuándo debo volver?"],fuentes:hit[6].split("|"),alerta:!!hit[7],nota:nt+(bd>0?" Entendimos tu palabra como «"+hit[1]+"». Si no es esa, escríbela de otra forma.":"")};
+ return{termino:q.slice(0,60),significa:"No pude reconocer esto con seguridad. Puede estar mal escrito o no ser un término de salud.",ejemplo:"Puedes decirle a tu médico: «Doctor, ¿me lo explica con palabras sencillas y un ejemplo?»",nombres:"Prueba escribirlo de otra forma o con una palabra más corta. Ejemplos que sí conocemos: anemia, hipertensión, diabetes, disnea, edema, taquicardia.",preguntas:["¿Me explica este término con un ejemplo?","¿Qué debo preguntar o vigilar en mi caso?"],fuentes:["MedlinePlus","OMS"],alerta:false,nota:nt}}
+async function run(q,out,prev){out.innerHTML="";out.appendChild(el("div","ld","Estamos preparando tu explicación…"));let d;
+ try{d=await Promise.race([ia(q,prev),new Promise((_,j)=>setTimeout(()=>j(new Error("t")),40000))])}catch(e){d=local(q,!!prev)}
+ out.innerHTML="";out.appendChild(answer(d,q,async(dd,b)=>{b.disabled=true;await run(q,out,dd)}))}
+route();
+</script>
+</body>
+</html>
